@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>GeekHub - Proyecto Final Frontend</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: { colors: { customBlue: '#1e3a8a' } }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+        <div class="container mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3 cursor-pointer hover:opacity-80 transition-opacity">
+                
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9 text-blue-500 hover:text-blue-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+
+                                <span class="text-2xl font-black tracking-wider text-blue-500">GEEK<span class="text-white">HUB</span></span>
+            </div>
+            
+            <div class="w-full sm:w-72 relative">
+                <input type="text" id="search-input" placeholder="Buscar productos..." 
+                    class="w-full bg-slate-800 text-slate-200 pl-4 pr-10 py-2 rounded-lg text-sm border border-slate-700 focus:outline-none focus:border-blue-500 transition-colors">
+                <span class="absolute right-3 top-2.5 text-slate-400">🔍</span>
+            </div>
+
+            <nav class="flex items-center space-x-6">
+                <button id="cart-toggle-btn" class="relative bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-all flex items-center gap-2 shadow-md hover:scale-105" aria-label="Ver carrito">
+                    <span>🛒 Carrito</span>
+                    <span id="cart-count-badge" class="bg-white text-blue-900 font-black text-xs px-2 py-0.5 rounded-full shadow-inner">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="relative py-20 px-4 text-center shadow-inner bg-cover bg-center bg-no-repeat" style="background-image: url('https://massdrop-s3.imgix.net/product-images/drop-epos-gaming-headset/FP/gwp76LPoSqqJnYbUZUDt_0685-copy-pdp.jpg?auto=format&fm=jpg&fit=crop&w=1080&bg=f0f0f0&dpr=2&chromasub=444&q=35');">
+        <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-[2px]"></div>
+        
+        <div class="relative z-10">
+                        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4 drop-shadow-lg">Bienvenidos a GeekHub</h1>
+            <p class="text-slate-200 text-base md:text-lg max-w-2xl mx-auto drop-shadow-md">Tu nexo interactivo para tecnología, gaming y coleccionables de la cultura pop.</p>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-4 py-8 flex-grow">
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <aside class="w-full lg:w-1/4 bg-white p-6 rounded-xl shadow-md border border-slate-100 self-start">
+                <h2 class="text-lg font-bold text-slate-900 mb-4">Filtros</h2>
+                <div class="space-y-2">
+                    <button class="filter-btn w-full text-left px-4 py-2.5 rounded-lg text-sm transition-colors bg-blue-600 text-white" data-category="todos">⚡ Todo el Catálogo</button>
+                    <button class="filter-btn w-full text-left px-4 py-2.5 rounded-lg text-sm transition-colors text-slate-600 hover:bg-slate-100" data-category="consolas">🎮 Consolas</button>
+                    <button class="filter-btn w-full text-left px-4 py-2.5 rounded-lg text-sm transition-colors text-slate-600 hover:bg-slate-100" data-category="juegos">🕹️ Videojuegos</button>
+                    <button class="filter-btn w-full text-left px-4 py-2.5 rounded-lg text-sm transition-colors text-slate-600 hover:bg-slate-100" data-category="celulares">📱 Celulares</button>
+                    <button class="filter-btn w-full text-left px-4 py-2.5 rounded-lg text-sm transition-colors text-slate-600 hover:bg-slate-100" data-category="computacion">💻 Notebooks & 3D</button>
+                    <button class="filter-btn w-full text-left px-4 py-2.5 rounded-lg text-sm transition-colors text-slate-600 hover:bg-slate-100" data-category="accesorios">🎧 Accesorios</button>
+                    <button class="filter-btn w-full text-left px-4 py-2.5 rounded-lg text-sm transition-colors text-slate-600 hover:bg-slate-100" data-category="coleccionismo">🧸 Figuras & Funkos</button>
+                </div>
+            </aside>
+        
+            <section class="w-full lg:w-3/4">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-slate-900">Componentes Disponibles</h3>
+                    <p class="text-xs text-slate-500 font-mono" id="results-count">Mostrando 0 productos</p>
+                </div>
+                <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </section>
+        </div>
+    </main>
+
+        <div id="cart-sidebar" class="fixed inset-0 z-50 overflow-hidden hidden" aria-modal="true">
+        <div class="absolute inset-0 overflow-hidden">
+            <div id="cart-overlay" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
+            <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-md pl-10">
+                <div class="pointer-events-auto w-screen bg-white shadow-2xl flex flex-col h-full border-l border-slate-200">
+                    <div class="px-6 py-5 bg-slate-900 text-white flex justify-between items-center">
+                        <h2 class="text-lg font-bold">Tu Carrito</h2>
+                        <button id="cart-close-btn" class="text-slate-400 hover:text-white text-xl px-2 py-1">✕</button>
+                    </div>
+                    <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4" id="cart-items-container"></div>
+                    <div class="border-t border-slate-200 p-6 bg-slate-50 space-y-4">
+                        <div class="flex justify-between font-bold text-slate-900">
+                            <p>Total:</p>
+                            <p id="cart-total-amount">$0.00</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button id="clear-cart-btn" class="w-full bg-slate-200 hover:bg-slate-300 py-2.5 rounded-lg text-sm font-semibold">Vaciar</button>
+                            <button id="checkout-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-lg text-sm font-semibold">Finalizar Compra</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 text-slate-400 text-center py-6 border-t border-slate-800 text-xs mt-12">
+                <p>&copy; 2026 GeekHub - Página Web .</p>
+    </footer>
+
+    <script>
+    // Base de datos
+    const PRODUCTOS_BD = [
+        { id: 1, nombre: "PlayStation 5 Edición Digital", precio: 449.99, categoria: "consolas", imagen: "https://th.bing.com/th/id/R.b3bd0440891a0ec9b98ceaa6a7af710c?rik=AHxFH0tDJJDvfA&riu=http%3a%2f%2foyster.ignimgs.com%2fmediawiki%2fapis.ign.com%2fplaystation-5%2f2%2f24%2fPS5_DIGITALEDITION_Side.jpg&ehk=DJwqFeKZ58fEaNV7nUWKYQpWIPnOM%2fwICrH3kU4NrP8%3d&risl=&pid=ImgRaw&r=0", stock: 10 },
+        { id: 2, nombre: "Xbox Series X", precio: 400.99, categoria: "consolas", imagen: "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2022/10/xbox-series-s-console-game-platform.jpg", stock: 4 },
+        { id: 3, nombre: "Nintendo Switch OLED - Blanco", precio: 349.99, categoria: "consolas", imagen: "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=300&q=80", stock: 15 },
+        { id: 4, nombre: "Playstation 4 Fat", precio: 210.99, categoria: "consolas", imagen: "https://media.istockphoto.com/id/472046405/es/foto/consola-playstation-4-y-almohadillas-dualshock-sobre-fondo-blanco.jpg?s=612x612&w=0&k=20&c=mvzz_gil6hyqkOly0Km4whX7RqYNXhZ_hyuqnlpBKSk=", stock: 8 },
+        { id: 5, nombre: "Playstation 3 Super Slim", precio: 95.99, categoria: "consolas", imagen: "https://th.bing.com/th/id/R.d7718d2a9a37a263f6db33552c909bad?rik=arrtAo9vb0jUrQ&riu=http%3a%2f%2fwww.gamefm.com.br%2fwp-content%2fuploads%2f2012%2f09%2fPS3-Super-Slim1.jpg&ehk=R0xxr7NIrc6Up8Rb1MylulMBsf7AIHtY8dxNybTAeos%3d&risl=&pid=ImgRaw&r=0", stock: 5 },
+        { id: 6, nombre: "Marvel's Spider-Man 2 - PS5", precio: 50.99, categoria: "juegos", imagen: "https://th.bing.com/th/id/R.ac2b342c48ed3a692110ac40eee8bf6f?rik=zIey81Zsa32jSA&riu=http%3a%2f%2ftotalcards.net%2fcdn%2fshop%2ffiles%2fspiderman-2-2_1.jpg%3fv%3d1711546931&ehk=uExp4hFkwArqxDLuzkExzbuMuckIx6DMeQv6Fnog6ic%3d&risl=&pid=ImgRaw&r=0", stock: 20 },
+        { id: 7, nombre: "The Last of Us Part II Remastered - PS5", precio: 40.99, categoria: "juegos", imagen: "https://nextgames.com.ar/img/Public/1040/producto-818m9wgy0ll-sl1500-8694.jpg", stock: 14 },
+        { id: 8, nombre: "Gran Turismo - PS4", precio: 20.99, categoria: "juegos", imagen: "https://m.media-amazon.com/images/I/71Li0DpTQOL._SL1500_.jpg", stock: 21 },
+        { id: 9, nombre: "Minecraft - PS4", precio: 12.99, categoria: "juegos", imagen: "https://www.bhphotovideo.com/images/images2500x2500/sony_3000557_minecraft_playstation_4_edition_1086387.jpg", stock: 22 },
+        { id: 10, nombre: "The Amazing Spider-Man - PS3", precio: 10.99, categoria: "juegos", imagen: "https://ak-asset.jarir.com/akeneo-prod/asset/m1images/3/9/396414.jpg", stock: 14 },
+        { id: 11, nombre: "Samsung Galaxy S24 Ultra 256GB", precio: 1199.00, categoria: "celulares", imagen: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300&q=80", stock: 8 },
+        { id: 12, nombre: "iPhone 16 Pro 256GB", precio: 1499.00, categoria: "celulares", imagen: "https://www.apple.com/newsroom/images/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/article/Apple-iPhone-16-Pro-hero-geo-240909_inline.jpg.large_2x.jpg", stock: 8 },
+        { id: 13, nombre: "Xiaomi 17 Ultra 512 GB", precio: 1299.00, categoria: "celulares", imagen: "https://cdn-files.kimovil.com/default/0012/83/thumb_1182497_default_big.jpg", stock: 8 },
+        { id: 14, nombre: "Huawei Pura 80 Ultra 128 GB", precio: 1099.00, categoria: "celulares", imagen: "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc4/Huawei-Pura-80-Ultra-goes-global-with-world-first-dual-lens-zoom-camera_04.jpg", stock: 6 },
+        { id: 15, nombre: "Samsung Z Flip 6 128 GB", precio: 1050.00, categoria: "celulares", imagen: "https://images.samsung.com/uk/smartphones/galaxy-z-flip6/images/galaxy-z-flip6-share-image.jpg", stock: 4 },
+        { id: 16, nombre: "Impresora 3D Creality Ender 3 V2", precio: 279.00, categoria: "computacion", imagen: "https://img.pccomponentes.com/articles/38/382424/354-creality-ender-3-v2-impresora-3d-mejor-precio.jpg", stock: 5 },
+        { id: 17, nombre: "Notebook Gamer ASUS ROG Strix", precio: 1499.50, categoria: "computacion", imagen: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=300&q=80", stock: 4 },
+        { id: 18, nombre: "MSI Laptop Gamer I5", precio: 1599.50, categoria: "computacion", imagen: "https://m.media-amazon.com/images/I/61tj1LZ6AUL._AC_SL1000_.jpg", stock: 4 },
+        { id: 19, nombre: "Laptop Gamer HP Omen 17 i7 16GB 1TB GTX 1070", precio: 1599.50, categoria: "computacion", imagen: "https://tse1.mm.bing.net/th/id/OIP.C4HAMe2b3vMvtnURA8jjiwHaHa?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3", stock: 4 },
+        { id: 20, nombre: "Laptop Gamer Acer Predator Intel i7-11800H | NVIDIA GeForce RTX 3060", precio: 1799.50, categoria: "computacion", imagen: "https://m.media-amazon.com/images/I/71nz3cIcFOL._AC_SL1500_.jpg", stock: 4 },    
+        { id: 21, nombre: "Auriculares Gamer Sony", precio: 55.99, categoria: "accesorios", imagen: "https://images.fravega.com/f1000/3f55a593e2c149af4a1d8b8378b44226.png", stock: 12 },
+        { id: 22, nombre: "Control Dualshock 3", precio: 25.99, categoria: "accesorios", imagen: "https://images-na.ssl-images-amazon.com/images/G/01/videogames/2011/promos/B0015AARJI.MAIN.jpg", stock: 4 },
+        { id: 23, nombre: "Control Dualshock 4", precio: 40.99, categoria: "accesorios", imagen: "https://videogamedepotak.com/wp-content/uploads/2023/04/DUALSHOCK-4-GREEN-CAMO-000-P4A-711719504351.webp", stock: 11 },
+        { id: 24, nombre: "Control Dualsense 5", precio: 70.99, categoria: "accesorios", imagen: "https://tse3.mm.bing.net/th/id/OIP.TiLnbriEL1imAGLGIdRKqgHaFj?cb=thfc1falcon&rs=1&pid=ImgDetMain&o=7&rm=3", stock: 10 },
+        { id: 25, nombre: "Control Inalámbrico Xbox Series X", precio: 59.99, categoria: "accesorios", imagen: "https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=300&q=80", stock: 12 },
+        { id: 26, nombre: "Goku SSJ3 SHFiguarts", precio: 150.99, categoria: "coleccionismo", imagen: "https://i.ebayimg.com/images/g/JHoAAOSwCcZZ~wFD/s-l1200.jpg", stock: 8 },
+        { id: 27, nombre: "FunkoPOP Lightyear", precio: 25.99, categoria: "coleccionismo", imagen: "https://cdn.awsli.com.br/400x400/84/84034/produto/87449013/a246c1ba20.jpg", stock: 12 },
+        { id: 28, nombre: "Figura de Acción Ultimate Spider-Man Marvel Legends", precio: 20.99, categoria: "coleccionismo", imagen: "https://th.bing.com/th/id/R.4c4ec4a48980613b4ad102b242f98496?rik=kr2%2frzh%2f8mf9hg&riu=http%3a%2f%2fmarveltoynews.com%2fwp-content%2fuploads%2f2016%2f07%2fUltimate-Spider-Man-Marvel-Legends-2016-Figure-Packaged-e1468448117664.jpg&ehk=QVYBSQl6vqC%2buM%2bPxLNH8iPxnbk4PVUnUKu7XA%2fu07A%3d&risl=&pid=ImgRaw&r=0", stock: 10 },
+        { id: 29, nombre: "Ford Mustang a Escala 1/18", precio: 42.99, categoria: "coleccionismo", imagen: "https://i5.walmartimages.com.mx/samsmx/images/product-images/img_large/981027321l.jpg", stock: 11 },
+        { id: 30, nombre: "Jeep RC 1/10", precio: 200.99, categoria: "coleccionismo", imagen: "https://cdn.pixabay.com/photo/2021/09/03/00/40/rc-factory-6594757_640.jpg", stock: 10 }
+    ];
+
+    // Estado persistente
+
+    let carrito = JSON.parse(localStorage.getItem('geekhub_cart')) || [];
+    let categoriaActiva = "todos";
+    let busquedaActiva = "";
+
+    // DOM Nodes
+    const productGrid = document.getElementById('product-grid');
+    const cartItemsContainer = document.getElementById('cart-items-container');
+
+    function inicializarApp() {
+        renderizarCatalogo();
+        actualizarCarrito();
+        configurarEventos();
+    }
+
+    function renderizarCatalogo() {
+        productGrid.innerHTML = '';
+        const filtrados = PRODUCTOS_BD.filter(p => 
+            (categoriaActiva === "todos" || p.categoria === categoriaActiva) &&
+            p.nombre.toLowerCase().includes(busquedaActiva.toLowerCase())
+        );
+
+        document.getElementById('results-count').textContent = `Mostrando ${filtrados.length} productos`;
+
+        filtrados.forEach(prod => {
+            productGrid.innerHTML += `
+                <article class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-lg transition-shadow">
+                    <div>
+                        <img src="${prod.imagen}" alt="${prod.nombre}" class="w-full h-40 object-cover rounded-xl mb-4 border border-slate-100 shadow-sm bg-white p-2">
+                        <span class="text-xs font-bold uppercase text-blue-600 px-2 py-1 bg-blue-50 rounded-md">${prod.categoria}</span>
+                        <h4 class="text-base font-bold text-slate-800 mt-3 mb-1 line-clamp-2">${prod.nombre}</h4>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-50 flex items-center justify-between">
+                        <span class="text-xl font-black text-slate-900">$${prod.precio.toFixed(2)}</span>
+                        <button onclick="agregarAlCarrito(${prod.id})" class="bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold px-3 py-2 rounded-lg transition-colors shadow-md">+ Añadir</button>
+                    </div>
+                </article>
+            `;
+        });
+    }
+
+    function actualizarCarrito() {
+        cartItemsContainer.innerHTML = '';
+        let total = 0, unidades = 0;
+
+        carrito.forEach(item => {
+            const p = PRODUCTOS_BD.find(prod => prod.id === item.id);
+            if(!p) return;
+            total += p.precio * item.cantidad;
+            unidades += item.cantidad;
+
+            cartItemsContainer.innerHTML += `
+                <div class="flex items-center justify-between bg-slate-50 p-3 rounded-lg border border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <img src="${p.imagen}" alt="${p.nombre}" class="w-12 h-12 object-cover rounded-md shadow-sm border border-slate-200 bg-white">
+                        <div>
+                            <h5 class="text-xs font-bold line-clamp-1 w-24">${p.nombre}</h5>
+                            <p class="text-xs font-mono text-slate-500">$${p.precio.toFixed(2)} c/u</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center bg-white border border-slate-200 rounded-md">
+                            <button onclick="modificarCantidad(${item.id}, -1)" class="px-2 py-0.5 text-xs font-bold text-slate-600">-</button>
+                            <span class="px-2 text-xs font-bold text-slate-800 font-mono">${item.cantidad}</span>
+                            <button onclick="modificarCantidad(${item.id}, 1)" class="px-2 py-0.5 text-xs font-bold text-slate-600">+</button>
+                            </div>
+                        <button onclick="eliminarDelCarrito(${item.id})" class="text-rose-500 hover:text-rose-700 text-xs font-bold ml-1">✕</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        document.getElementById('cart-count-badge').textContent = unidades;
+        document.getElementById('cart-total-amount').textContent = `$${total.toFixed(2)}`;
+    
+        localStorage.setItem('geekhub_cart', JSON.stringify(carrito));
+    }
+
+
+    window.agregarAlCarrito = (id) => {
+        const item = carrito.find(i => i.id === id);
+        const max = PRODUCTOS_BD.find(p => p.id === id).stock;
+        if (item) {
+            if (item.cantidad < max) item.cantidad++;
+            else alert(`Stock máximo alcanzado (${max} unidades).`);
+        } else {
+            carrito.push({ id, cantidad: 1 });
+        }
+        actualizarCarrito();
+        document.getElementById('cart-sidebar').classList.remove('hidden');
+    };
+
+    window.modificarCantidad = (id, delta) => {
+        const item = carrito.find(i => i.id === id);
+        item.cantidad += delta;
+        if (item.cantidad <= 0) carrito = carrito.filter(i => i.id !== id);
+        actualizarCarrito();
+    };
+
+    window.eliminarDelCarrito = (id) => {
+        carrito = carrito.filter(i => i.id !== id);
+        actualizarCarrito();
+    };
+
+    function configurarEventos() {
+        document.getElementById('cart-toggle-btn').addEventListener('click', () => document.getElementById('cart-sidebar').classList.remove('hidden'));
+        document.getElementById('cart-close-btn').addEventListener('click', () => document.getElementById('cart-sidebar').classList.add('hidden'));
+        document.getElementById('cart-overlay').addEventListener('click', () => document.getElementById('cart-sidebar').classList.add('hidden'));
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            busquedaActiva = e.target.value;
+            renderizarCatalogo();
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.className = "filter-btn w-full text-left px-4 py-2.5 rounded-lg text-sm transition-colors text-slate-600 hover:bg-slate-100");
+                e.target.className = "filter-btn w-full text-left px-4 py-2.5 rounded-lg text-sm transition-colors bg-blue-600 text-white";
+                categoriaActiva = e.target.getAttribute('data-category');
+                renderizarCatalogo();
+            });
+        });
+
+        document.getElementById('clear-cart-btn').addEventListener('click', () => {
+            carrito = [];
+            actualizarCarrito();
+        });
+
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            if (carrito.length > 0) {
+                alert('¡Compra finalizada en el frontend! La matriz de datos del carrito está lista para enviarse al backend.');
+                carrito = [];
+                actualizarCarrito();
+                document.getElementById('cart-sidebar').classList.add('hidden');
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', inicializarApp);
+    </script>
+</body>
+</html>
